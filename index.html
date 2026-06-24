@@ -1,33 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarjeta BEM</title>
+    <title>Catálogo de Templos</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div class="card">
-        <img src="img/templo.png" alt="" class="card_image">
 
-        <div class="card_content">
-            <h2 class="card_content_title">Templo hermosa Provincia</h2>
+<div class="card">
 
-            <p class="card_content_description">
-                Es el templo principal de la iglesia la luz del mundo, ubicado en Guadalajara, Jalisco Mexico.
-            </p>
+    <img src="img/templo.png"
+         alt="Templo"
+         class="card_image"
+         id="temploImagen">
+
+    <div class="card_content">
+
+        <h2 class="card_title" id="temploTitulo">
+            Templo Hermosa Provincia
+        </h2>
+
+        <p class="card_description" id="temploDescripcion">
+            Es la sede principal de la Iglesia La Luz del Mundo, ubicada en Guadalajara, Jalisco..
+        </p>
+
+        <div class="card_extra" id="infoExtra">
+            fue construida por los mismo hermanos de la iglesia, y cada vez que hay una festividad religiosa, miles de personas acuden a este templo para celebrar y participar en las actividades religiosas.
         </div>
 
-        <div class="card_actions">
-            <button class="card_button card_button--primary">
-                Aceptar
-            </button>
-
-            <button class="card_button card_button--secondary">
-                Cancelar
-            </button>
-        </div>
     </div>
+
+    <div class="card_actions">
+
+        <button class="card_button card_button--primary"
+                onclick="mostrarInfo()">
+            Más información
+        </button>
+
+        <button class="card_button card_button--secondary"
+                onclick="siguienteTemplo()">
+            Ver otro templo
+        </button>
+
+    </div>
+
+</div>
+```
+
+<script>
+
+const templos = [
+
+{
+    imagen:"img/templo.png",
+    titulo:"Templo Hermosa Provincia",
+    descripcion:"Una de las construcciones religiosas más emblemáticas de Guadalajara, reconocida por su arquitectura única.",
+    extra:"Construido como uno de los principales símbolos de la Iglesia La Luz del Mundo. Destaca por su diseño moderno y por reunir miles de visitantes cada año."
+},
+
+{
+    imagen:"img/templo22.jpg",
+    titulo:"Templo de Colombia",
+    descripcion:"Es el templo principal del país de Colombia.",
+    extra:"Esta ubicado en Bello, y el barrio se llama hermosa provincia y esta habitado por los mismo hermanos de la iglesia."
+},
+
+{
+    imagen:"img/templo33.png",
+    titulo:"Templo de Brasil",
+    descripcion:"Es uno de los templos mas grandes de la iglesia la luz del mundo.",
+    extra:"Tiene una arquitectura impresionante y es un importante lugar de culto para los seguidores de la iglesia."
+}
+
+];
+
+let indice = 0;
+
+function mostrarInfo(){
+
+    const info = document.getElementById("infoExtra");
+
+    if(info.style.display === "block"){
+        info.style.display = "none";
+    }else{
+        info.style.display = "block";
+    }
+}
+
+function siguienteTemplo(){
+
+    indice++;
+
+    if(indice >= templos.length){
+        indice = 0;
+    }
+
+    document.getElementById("temploImagen").src =
+    templos[indice].imagen;
+
+    document.getElementById("temploTitulo").textContent =
+    templos[indice].titulo;
+
+    document.getElementById("temploDescripcion").textContent =
+    templos[indice].descripcion;
+
+    document.getElementById("infoExtra").textContent =
+    templos[indice].extra;
+
+    document.getElementById("infoExtra").style.display = "none";
+}
+
+</script>
+
 </body>
 </html>
